@@ -2076,5 +2076,69 @@
             }
         });
     </script>
+    <!-- Экран-пароль (только 3006) -->
+<div id="lock-screen" style="
+  position: fixed; inset: 0; z-index: 999999;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at top, #1b1f3a, #0b0d17);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif; color: #fff;
+  transition: opacity 0.6s ease;
+">
+  <div style="
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 24px; padding: 32px 24px;
+    width: 85%; max-width: 320px; text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  ">
+    <div style="font-size: 40px; margin-bottom: 10px;">🔒</div>
+    <h2 style="margin: 0 0 8px; font-size: 20px;">Секретный код</h2>
+    <p style="margin: 0 0 20px; font-size: 14px; opacity: 0.8;">
+      Введи 4 цифры из нашего чата
+    </p>
+    <input id="pass-input" type="text" inputmode="numeric" maxlength="4" placeholder="0000" style="
+      width: 100%; box-sizing: border-box; padding: 12px 14px;
+      border-radius: 14px; border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(0,0,0,0.3); color: #fff;
+      font-size: 22px; letter-spacing: 6px; text-align: center; outline: none; margin-bottom: 12px;
+    ">
+    <button id="pass-btn" style="
+      width: 100%; padding: 12px; border: none; border-radius: 14px;
+      background: linear-gradient(135deg, #ff5f9e, #a855f7);
+      color: #fff; font-size: 16px; font-weight: 600; cursor: pointer;
+    ">Открыть ✨</button>
+    <p id="pass-error" style="color: #ff7b7b; font-size: 13px; margin: 12px 0 0; min-height: 18px;"></p>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const screen = document.getElementById('lock-screen');
+    const input = document.getElementById('pass-input');
+    const btn = document.getElementById('pass-btn');
+    const err = document.getElementById('pass-error');
+
+    document.body.style.overflow = 'hidden';
+
+    function checkPass() {
+      const val = input.value.trim();
+      if (val === '3006') {
+        screen.style.opacity = '0';
+        document.body.style.overflow = '';
+        setTimeout(() => screen.remove(), 600);
+      } else {
+        err.textContent = 'Не тот код, попробуй ещё раз 👀';
+        input.value = '';
+        input.focus();
+      }
+    }
+
+    btn.addEventListener('click', checkPass);
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') checkPass();
+    });
+  })();
+</script>
 </body>
 </html>
